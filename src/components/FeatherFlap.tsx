@@ -21,7 +21,7 @@ interface Cloud {
   s: number;
 }
 
-export default function FlappyBird() {
+export default function FeatherFlap() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   
@@ -424,7 +424,7 @@ export default function FlappyBird() {
       ctx.scale(g.bird.scaleX, g.bird.scaleY);
 
       // Bird body (Yellow)
-      ctx.fillStyle = '#f7d336';
+      ctx.fillStyle = '#5ec8d8';
       ctx.beginPath();
       ctx.arc(0, 0, g.bird.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -433,14 +433,14 @@ export default function FlappyBird() {
       ctx.stroke();
 
       // Belly reflection
-      ctx.fillStyle = '#fae175';
+      ctx.fillStyle = '#9be3ee';
       ctx.beginPath();
       ctx.arc(-2, 2, g.bird.radius - 4, 0, Math.PI * 2);
       ctx.fill();
 
       // Wing (flaps when climbing)
       const wingOffset = g.bird.velocity < 0 ? -3 : 0;
-      ctx.fillStyle = '#fce57e';
+      ctx.fillStyle = '#c2f0f6';
       ctx.beginPath();
       ctx.ellipse(-6, 2 + wingOffset, 7, 4, -0.2, 0, Math.PI * 2);
       ctx.fill();
@@ -459,7 +459,7 @@ export default function FlappyBird() {
       ctx.fill();
 
       // Beak (Orange-red)
-      ctx.fillStyle = '#f35d25';
+      ctx.fillStyle = '#ff8a3d';
       ctx.beginPath();
       ctx.moveTo(10, 0);
       ctx.lineTo(19, 3);
@@ -492,16 +492,16 @@ export default function FlappyBird() {
         ctx.lineWidth = 4;
         ctx.font = 'bold 32px "Segoe UI", Roboto, sans-serif';
         ctx.textAlign = 'center';
-        ctx.strokeText('FLAPPY BIRD', V_WIDTH / 2, 155);
-        ctx.fillText('FLAPPY BIRD', V_WIDTH / 2, 155);
+        ctx.strokeText('FEATHER FLAP', V_WIDTH / 2, 155);
+        ctx.fillText('FEATHER FLAP', V_WIDTH / 2, 155);
 
         // Subtitle badge
         ctx.font = 'bold 15px "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = '#fef08a';
         ctx.strokeStyle = '#854d0e';
         ctx.lineWidth = 2;
-        ctx.strokeText('飛天小鳥', V_WIDTH / 2, 185);
-        ctx.fillText('飛天小鳥', V_WIDTH / 2, 185);
+        ctx.strokeText('羽毛穿柱', V_WIDTH / 2, 185);
+        ctx.fillText('羽毛穿柱', V_WIDTH / 2, 185);
 
         // Start callout
         ctx.font = 'bold 16px "Segoe UI", Roboto, sans-serif';
@@ -628,7 +628,7 @@ export default function FlappyBird() {
   }, [handleAction]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-4 px-2 select-none" id="flappy-bird-wrapper">
+    <div className="flex flex-col items-center justify-center min-h-screen py-4 px-2 select-none" id="feather-flap-wrapper">
       {/* Top Header Bar */}
       <header className="flex items-center justify-between w-full max-w-[360px] mb-3 px-2">
         <div className="flex items-center gap-2">
@@ -636,8 +636,8 @@ export default function FlappyBird() {
             <span className="text-lg">🐤</span>
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white tracking-wide leading-none">Flappy Bird</h1>
-            <p className="text-xs text-amber-300">經典飛天小鳥</p>
+            <h1 className="text-lg font-bold text-white tracking-wide leading-none">Feather Flap</h1>
+            <p className="text-xs text-amber-300">原創羽毛穿柱</p>
           </div>
         </div>
 
